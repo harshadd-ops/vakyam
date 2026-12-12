@@ -12,12 +12,12 @@
 
 <br/><br/>
 
-An indigenous Android Augmentative and Alternative Communication (AAC) system for people who cannot speak or move. Using only a smartphone front camera, **Vakyam 2.0** reads six eye gestures, turns single-gesture keywords into natural **English or Hinglish** sentences completely offline, speaks them aloud in the room, and places live **two-way multilingual caregiver phone calls across 11 Indian languages** — with zero infrared trackers or dedicated assistive hardware.
+An indigenous Android Augmentative and Alternative Communication (AAC) system for people with **severe speech and motor impairment**. Using only a smartphone front camera, **Vakyam 2.0** reads six eye gestures, turns single-gesture keywords into natural **English or Hinglish** sentences completely offline, speaks them aloud in the room, and places live **two-way multilingual caregiver phone calls across 11 Indian languages** — with zero infrared trackers or dedicated assistive hardware.
 
 <br/>
 
 [![Website](https://img.shields.io/badge/Website-vakyam.duckdns.org-0f172a?style=for-the-badge)](https://vakyam.duckdns.org)
-[![Releases](https://img.shields.io/badge/Download_APK-GitHub_Releases-1e3a8a?style=for-the-badge)](https://github.com/harshadd-ops/vakyam_bolna.ai/releases)
+[![Releases](https://img.shields.io/badge/Download_APK-GitHub_Releases-1e3a8a?style=for-the-badge)](https://github.com/harshadd-ops/vakyam/releases)
 [![Unit Tests](https://img.shields.io/badge/Unit_Tests-404%2F404_Passing-15803d?style=for-the-badge)](#testing)
 [![Call Languages](https://img.shields.io/badge/Call_Languages-11_Indian_Languages-0f766e?style=for-the-badge)](#building-with-bolna)
 
@@ -36,16 +36,16 @@ An indigenous Android Augmentative and Alternative Communication (AAC) system fo
 <br/>
 
 **[Official Website](https://vakyam.duckdns.org)** ·
-**[Download APK Releases](https://github.com/harshadd-ops/vakyam_bolna.ai/releases)** ·
-**[Vakyam 2.0 Demo (2:33)](https://www.youtube.com/watch?v=wd7TTx1g3bE)** ·
-**[Bedside & v1.0 Trial (4:51)](https://www.youtube.com/watch?v=-g4dIs63R34)** ·
-**[ICU Short (0:32)](https://youtube.com/shorts/Bg2RnMts7lc)**
+**[Download APK Releases](https://github.com/harshadd-ops/vakyam/releases)** ·
+**[Vakyam Version 2 Demo (3:35)](https://youtu.be/MEsHwvEqzs4)** ·
+**[Vakyam Version 1 Demo (4:51)](https://youtu.be/XGh9Gx7P4Ms)** ·
+**[ICU Bedside Short (0:32)](https://youtube.com/shorts/Bg2RnMts7lc)**
 
 </div>
 
 ---
 
-> **The patient must never speak a bare word.** Whatever the local model returns — nothing, an echo of the keywords, the wrong script, or a timeout — Vakyam still produces a complete, first-person sentence completely offline. And when the caregiver is in another room or at work, a single glance places a live two-way phone call across 11 Indian languages.
+> **The user must never speak a bare word.** Whatever the local model returns — nothing, an echo of the keywords, the wrong script, or a timeout — Vakyam still produces a complete, first-person sentence completely offline. And when the caregiver is in another room or at work, a single glance places a live two-way phone call across 11 Indian languages.
 
 > **Verification note.** Every threshold, dwell window, test count (`404/404` unit tests passing in `5.226s` across `46` test files), and class reference below is verified directly against `com.vakyam.bolna` (`v2.0`). UI captures (`docs/assets/screenshots/v2/` and `docs/assets/screenshots/`), live site assets (`https://vakyam.duckdns.org`), and clinical/award photos (`docs/assets/events/`) correspond to working builds and real trials.
 
@@ -53,8 +53,8 @@ An indigenous Android Augmentative and Alternative Communication (AAC) system fo
 
 ## Table of contents
 
-- [Overview](#overview) · [Why this is different](#why-this-is-different) · [Vakyam — Achievements at Big Stage](#vakyam--achievements-at-big-stage)
-- [Co-Innovators & Team Background](#co-innovators--team-background) · [Vakyam 2.0 product walkthrough](#vakyam-20-product-walkthrough) · [End-to-end conversation & call flow](#end-to-end-conversation--call-flow)
+- [Demo videos](#demo-videos) · [Overview](#overview) · [Why this is different](#why-this-is-different) · [Achievements at big stage](#achievements-at-big-stage)
+- [Co-innovators & team](#co-innovators--team) · [Vakyam 2.0 product walkthrough](#vakyam-20-product-walkthrough) · [End-to-end conversation & call flow](#end-to-end-conversation--call-flow)
 - [System architecture](#system-architecture) · [Repository structure](#repository-structure) · [The gaze pipeline](#the-gaze-pipeline)
 - [Algorithms](#algorithms) · [On-device sentence generation](#on-device-sentence-generation) · [English and Hinglish](#english-and-hinglish)
 - [Sensor safeguards](#sensor-safeguards) · [Building with Bolna](#building-with-bolna) · [Deployments, releases & packages](#deployments-releases--packages)
@@ -63,14 +63,53 @@ An indigenous Android Augmentative and Alternative Communication (AAC) system fo
 
 ---
 
+## Demo videos
+
+Click either preview below to watch on YouTube (`Version 2` with live 2-way calling and `Version 1` 100% offline walkthrough):
+
+<table width="100%">
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <a href="https://youtu.be/MEsHwvEqzs4">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/assets/thumbnails/vakyam-v2-dark.png" />
+          <source media="(prefers-color-scheme: light)" srcset="docs/assets/thumbnails/vakyam-v2-light.png" />
+          <img src="docs/assets/thumbnails/vakyam-v2-dark.png" alt="Vakyam Version 2 Demo — On-Device Eye-Gaze Speech & Live 2-Way Calling (3:35)" width="100%"/>
+        </picture>
+      </a>
+      <br/>
+      <b><a href="https://youtu.be/MEsHwvEqzs4">▶ Watch Vakyam Version 2 Demo (3:35)</a></b><br/>
+      <sub>Offline 4-group Gemma 4 speech, live 2-way Bolna calling, dark-room ring light, uncut ALS bedside trial &amp; national stage wins.</sub>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <a href="https://youtu.be/XGh9Gx7P4Ms">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/assets/thumbnails/vakyam-v1-dark.png" />
+          <source media="(prefers-color-scheme: light)" srcset="docs/assets/thumbnails/vakyam-v1-light.png" />
+          <img src="docs/assets/thumbnails/vakyam-v1-dark.png" alt="Vakyam Version 1 Demo — 100% Offline Eye-Gaze Communication & Bedside Trial (4:51)" width="100%"/>
+        </picture>
+      </a>
+      <br/>
+      <b><a href="https://youtu.be/XGh9Gx7P4Ms">▶ Watch Vakyam Version 1 Demo (4:51)</a></b><br/>
+      <sub>100% offline eye calibration, Quick Chat, 4-group gaze typing, deliberate-blink QWERTY Spell mode, sensor guards &amp; bedside trial.</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <b>Clinical ICU Validation Short (0:32):</b> <a href="https://youtube.com/shorts/Bg2RnMts7lc">Watch Noble Hospital Pune Bedside Trial on YouTube Shorts</a>
+</p>
+
+---
+
 ## Overview
 
-People with ALS, motor neuron disease, brainstem stroke, cerebral palsy, or ICU tracheostomy often lose speech and limb movement while retaining eye control. Dedicated infrared eye-tracking rigs (such as Tobii Dynavox) cost ₹3.5–12+ lakh, wash out in bright sunlight, and rely on English-first UIs.
+People with ALS, motor neuron disease, brainstem stroke, cerebral palsy, or ICU tracheostomy often experience severe speech and motor impairment while retaining eye control. Dedicated infrared eye-tracking rigs (such as Tobii Dynavox) cost ₹3.5–12+ lakh, wash out in bright sunlight, and rely on English-first UIs.
 
 **Vakyam** (वाक्यम्, Sanskrit for *sentence*) turns an everyday **Android 8.0+** smartphone into a complete clinical communication system:
 
 1. **Six-gesture bedside communication:** The front camera tracks **left, right, up, up-left, up-right, and deliberate eye closure** (plus a **Blink-Only QWERTY** fallback for users who cannot hold directional gaze).
-2. **Keywords → Full Sentence (100% Offline):** Instead of slow letter-by-letter typing, the patient selects keywords on a four-group ambiguous keyboard (`1 gesture per letter`), and an on-device **Gemma 4 E2B** model (or instant deterministic `fallbackSentence()` on budget 4 GB phones) expands them into a complete English or Hinglish sentence — contextualized by what the caregiver just said via **on-device Whisper**.
+2. **Keywords → Full Sentence (100% Offline):** Instead of slow letter-by-letter typing, the user selects keywords on a four-group ambiguous keyboard (`1 gesture per letter`), and an on-device **Gemma 4 E2B** model (or instant deterministic `fallbackSentence()` on budget 4 GB phones) expands them into a complete English or Hinglish sentence — contextualized by what the caregiver just said via **on-device Whisper**.
 3. **Voice Beyond the Room (`Bolna v2 + Sarvam AI`):** When the caregiver is in the kitchen or away at work, looking right on Finish — or choosing **Call** / **Talk** from Home — places a live **two-way PSTN phone call in 11 Indian languages**, displays real-time caregiver speech captions on screen, switches dynamically between **Yes/No** and full-keyboard replies mid-call, and supports eye-triggered **SOS transfer**.
 
 ---
@@ -78,46 +117,82 @@ People with ALS, motor neuron disease, brainstem stroke, cerebral palsy, or ICU 
 ## Why this is different
 
 | Capability | Typical camera-based AAC | Imported IR eye-trackers | **Vakyam 2.0** |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | **Hardware** | Mounted tablet or head tracking | ₹3.5L–₹12L+ dedicated IR rig | **Any Android 8.0+ phone**, front camera only |
 | **Sentence building** | Letter-by-letter or fixed 20-phrase grid | Small gaze keys | **1-gesture/letter ambiguous keyboard → full LLM sentence** |
 | **Offline edge AI** | Cloud-only or none | Desktop OS | **100% offline in-room**: Gemma 4 E2B (`LiteRT-LM`) + Whisper (`sherpa-onnx`) + `<250 MB` Tier A fallback |
 | **Indian languages** | Primarily English | Primarily English | **English & Hinglish** offline; **11 Indian languages** (`16` Sarvam `bulbul:v3` voices) on live calls |
-| **Remote caregiver calling** | Impossible (in-room speaker only) | No 2-way PSTN voice agent | **Live Bolna v2 + Sarvam 2-way PSTN calls**, real-time captions, `Yes/No` mid-call intercept & **SOS `transfer_call`** |
+| **Remote calling** | Impossible (in-room speaker only) | No 2-way PSTN voice agent | **Live Bolna v2 + Sarvam 2-way PSTN calls**, real-time captions, `Yes/No` mid-call intercept & **SOS `transfer_call`** |
 | **Hand-held & dark ICU** | Breaks on pillow sag or dark room | IR fails in sunlight | **Zero-mean MSE**, `35 m/s³` IMU jerk breaker, `1€` filter, **3 lux dark-room ring light** & `RestController` |
 | **Long-session safety** | None | Hardware fan | **Thermal tiers, 42 °C / 45 °C charging-heat alarm, 2700 K warm tint, blink-rate rest reminder** |
 | **Verification** | Anecdotal | Proprietary | **404/404 JVM unit tests** (`46` files), built-in WPM/SPC typing test with CSV export & Noble ICU trials |
 
 ---
 
-## Vakyam — Achievements at Big Stage
+## Achievements at big stage
 
 Proven under high-pressure national builder stages in Bengaluru and validated at real patient bedsides in Pune:
 
 | Stage / Clinical Milestone | Recognition & Prize | Scale & Impact |
-|---|---|---|
+| :--- | :--- | :--- |
 | **Y Combinator × Bolna Symphony 2026 ("Path to YC")** *(Bengaluru)* | **Top 5 Finalist & Gold Builder Award · ₹60,000** | Competed against **2,000+ open-bracket registrations** (funded companies & industry builders, no student track) at The LaLiT Ashok; earned direct **1-on-1 YC General Partner interview eligibility**. |
 | **vivo × iQOO Hackathon 2026 — National Grand Finale** *(Bengaluru)* | **1st Runner-Up (Student Track) · ₹2,00,000** | Selected Top 3 out of **60,000+ registrations** nationwide (`₹40L+` prize pool); built Vakyam's real-time eye-gaze & offline Gemma 4 core across the 48-hour Grand Finale. |
-| **Noble Hospital, Pune — ICU & ALS Bedside Validation** *(Pune)* | **Live Patient Validation** | Validated bedside at **Noble Hospital, Pune (ICU Beds 27 & 29)** with intubated patients and in a home supine trial with a late-stage ALS patient. |
+| **Noble Hospital, Pune — ICU & ALS Bedside Validation** *(Pune)* | **Live Patient Validation** | Validated bedside at **Noble Hospital, Pune (ICU Beds 27 & 29)** with intubated patients and in a home supine trial with an individual with late-stage ALS. |
 
-| | | |
-|---|---|---|
-| ![Y Combinator x Bolna Symphony 2026 — Top 5 Finalist & ₹60,000 Gold Builder Award](docs/assets/events/yc-bolna-symphony-award.png) | ![vivo x iQOO Hackathon 2026 Grand Finale Bengaluru — ₹2,00,000 1st Runner-Up](docs/assets/events/iqoo-grand-finale-2lakh.png) | ![Noble Hospital Pune ICU Bed 27 — Bedside Patient Validation](docs/assets/events/noble-hospital-icu-bed27.png) |
-| **YC × Bolna Symphony 2026 (Bengaluru)**<br/>Top 5 Finalist & `₹60,000` Gold Builder (`2,000+` open entries) | **vivo × iQOO National Grand Finale (Bengaluru)**<br/>`₹2,00,000` 1st Runner-Up (`60,000+` registrations) | **Noble Hospital, Pune (ICU Bed 27)**<br/>Bedside patient validation ([0:32 Short](https://youtube.com/shorts/Bg2RnMts7lc)) |
+<table width="100%">
+  <tr>
+    <td align="center" width="33.3%" valign="top">
+      <img src="docs/assets/events/yc-bolna-symphony-award.png" alt="Y Combinator x Bolna Symphony 2026 — Top 5 Finalist & ₹60,000 Gold Builder Award" width="100%"/><br/>
+      <b>YC × Bolna Symphony 2026 (Bengaluru)</b><br/>
+      <sub>Top 5 Finalist &amp; ₹60,000 Gold Builder (2,000+ open entries)</sub>
+    </td>
+    <td align="center" width="33.3%" valign="top">
+      <img src="docs/assets/events/iqoo-grand-finale-2lakh.png" alt="vivo x iQOO Hackathon 2026 Grand Finale Bengaluru — ₹2,00,000 1st Runner-Up" width="100%"/><br/>
+      <b>vivo × iQOO National Grand Finale (Bengaluru)</b><br/>
+      <sub>₹2,00,000 1st Runner-Up (60,000+ registrations)</sub>
+    </td>
+    <td align="center" width="33.3%" valign="top">
+      <img src="docs/assets/events/noble-hospital-icu-bed27.png" alt="Noble Hospital Pune ICU Bed 27 — Bedside Patient Validation" width="100%"/><br/>
+      <b>Noble Hospital, Pune (ICU Bed 27)</b><br/>
+      <sub>Bedside patient validation (<a href="https://youtube.com/shorts/Bg2RnMts7lc">0:32 Short</a>)</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Co-Innovators & Team Background
+## Co-innovators & team
 
 > **Proven Builders at Big Stage** — Three 3rd-year engineering students from **Pune Institute of Computer Technology (PICT), Pune**, working across hardware-constrained vision, on-device AI, and clinical telephony. Beyond winning on national Bengaluru stages with Vakyam, the team has been vetted across top national and international engineering hackathons and live hospital bedsides.
 
-| <img src="docs/assets/team/srujan-satav.webp" width="150" alt="Srujan Satav"/> | <img src="docs/assets/team/harshad-dhavane.webp" width="150" alt="Harshad Dhavane"/> | <img src="docs/assets/team/mridul-bansal.webp" width="150" alt="Mridul Bansal"/> |
-|---|---|---|
-| **Srujan Satav** | **Harshad Dhavane** | **Mridul Bansal** |
-| *Product Lead · Computer Vision & Validation* | *Systems & Android Lead · On-Device AI & Telephony* | *Core Language & Quality Lead · Keyboards & Tests* |
-| B.Tech. E&TC (3rd Year) · PICT Pune | B.Tech. E&TC (3rd Year) · PICT Pune | B.Tech. Computer Engg. (3rd Year) · PICT Pune |
-| **Role in Vakyam:** Real-time OpenCV Zero-Mean MSE eye-gaze tracker, ML Kit 16-pt eye contours, `1€` & IMU `35 m/s³` stabilizers, `<3 lux` ring-light, clinical ICU trials & product positioning. | **Role in Vakyam:** Native Android & CameraX pipeline, on-device Gemma 4 E2B (`LiteRT-LM`) + offline Whisper STT, `SensorHealthController`, Bolna v2 + Sarvam AI 11-language telephony, Cloud Run relay & [vakyam.duckdns.org](https://vakyam.duckdns.org). | **Role in Vakyam:** 4-group ambiguous keyboard (`5,009 EN` / `1,068 HI` words + bigrams), `HinglishDetector`, `Yes/No` gaze intercept, Blink-Only QWERTY fallback, and the `404`-test JVM suite. |
-| [LinkedIn](https://www.linkedin.com/in/satavsrujan/) · [GitHub](https://github.com/sruj08) · [Email](mailto:satavsrujan@gmail.com) | [LinkedIn](https://www.linkedin.com/in/harshad-dhavane-b60154310/) · [GitHub](https://github.com/harshadd-ops) · [Email](mailto:dhavaneharshad7@gmail.com) | [LinkedIn](https://www.linkedin.com/in/mridulbansal4/) · [GitHub](https://github.com/mridulbansal4) · [Email](mailto:mridulbansal4@gmail.com) |
+<table width="100%">
+  <tr>
+    <td align="center" width="33.3%" valign="top">
+      <img src="docs/assets/team/srujan-satav.webp" width="150" alt="Srujan Satav"/><br/><br/>
+      <b>Srujan Satav</b><br/>
+      <i>Product Lead · Computer Vision &amp; Validation</i><br/>
+      <sub>B.Tech. E&amp;TC (3rd Year) · PICT Pune</sub><br/><br/>
+      <p align="left"><b>Role in Vakyam:</b> Real-time OpenCV Zero-Mean MSE eye-gaze tracker, ML Kit 16-pt eye contours, <code>1€</code> &amp; IMU <code>35 m/s³</code> stabilizers, <code>&lt;3 lux</code> ring-light, clinical ICU trials &amp; product positioning.</p>
+      <a href="https://www.linkedin.com/in/satavsrujan/">LinkedIn</a> · <a href="https://github.com/sruj08">GitHub</a> · <a href="mailto:satavsrujan@gmail.com">Email</a>
+    </td>
+    <td align="center" width="33.3%" valign="top">
+      <img src="docs/assets/team/harshad-dhavane.webp" width="150" alt="Harshad Dhavane"/><br/><br/>
+      <b>Harshad Dhavane</b><br/>
+      <i>Systems &amp; Android Lead · On-Device AI &amp; Telephony</i><br/>
+      <sub>B.Tech. E&amp;TC (3rd Year) · PICT Pune</sub><br/><br/>
+      <p align="left"><b>Role in Vakyam:</b> Native Android &amp; CameraX pipeline, on-device Gemma 4 E2B (<code>LiteRT-LM</code>) + offline Whisper STT, <code>SensorHealthController</code>, Bolna v2 + Sarvam AI 11-language telephony, Cloud Run relay &amp; <a href="https://vakyam.duckdns.org">vakyam.duckdns.org</a>.</p>
+      <a href="https://www.linkedin.com/in/harshad-dhavane-b60154310/">LinkedIn</a> · <a href="https://github.com/harshadd-ops">GitHub</a> · <a href="mailto:dhavaneharshad7@gmail.com">Email</a>
+    </td>
+    <td align="center" width="33.3%" valign="top">
+      <img src="docs/assets/team/mridul-bansal.webp" width="150" alt="Mridul Bansal"/><br/><br/>
+      <b>Mridul Bansal</b><br/>
+      <i>Core Language &amp; Quality Lead · Keyboards &amp; Tests</i><br/>
+      <sub>B.Tech. Computer Engg. (3rd Year) · PICT Pune</sub><br/><br/>
+      <p align="left"><b>Role in Vakyam:</b> 4-group ambiguous keyboard (<code>5,009 EN</code> / <code>1,068 HI</code> words + bigrams), <code>HinglishDetector</code>, <code>Yes/No</code> gaze intercept, Blink-Only QWERTY fallback, and the <code>404</code>-test JVM suite.</p>
+      <a href="https://www.linkedin.com/in/mridulbansal4/">LinkedIn</a> · <a href="https://github.com/mridulbansal4">GitHub</a> · <a href="mailto:mridulbansal4@gmail.com">Email</a>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -125,26 +200,68 @@ Proven under high-pressure national builder stages in Bengaluru and validated at
 
 Vakyam 2.0 opens with a 4-Act procedural splash ([`VakyamStartupSplashView`](app/src/main/java/com/demo/opencv/VakyamStartupSplashView.java)) that morphs directly into the **three-way Warm-Cream Home Hub** ([`home_page_display`](app/src/main/java/com/demo/opencv/fragments/home_page_display.java)): **Look Up (`Call`)**, **Look Left (`Quick chat`)**, **Look Right (`Talk`)**. Every gaze target can also be tapped so a caregiver can always step in.
 
-| | |
-|---|---|
-| ![Vakyam 2.0 Home Hub: Call, Quick chat, Talk](docs/assets/screenshots/v2/home-v2.png) | ![Vakyam 2.0 Calibrate: 6 eye templates](docs/assets/screenshots/v2/calibrate-v2.png) |
-| **1. Three-way Home Hub** — `Call` (Up), `Quick chat` (Left), `Talk` (Right) + `Calibrate` / `Settings` | **2. Hands-free Calibration** — Six eye crops captured via [`CalibrationStabilityGate`](app/src/main/java/com/demo/opencv/vision/CalibrationStabilityGate.kt) & [`CalibrationTemplateCheck`](app/src/main/java/com/demo/opencv/vision/CalibrationTemplateCheck.kt) |
-| ![Vakyam 2.0 Quick Chat clinical phrases](docs/assets/screenshots/v2/quick-chat-v2.png) | ![Vakyam 2.0 Yes/No caregiver call intercept](docs/assets/screenshots/v2/yes-no-call-v2.png) |
-| **3. Quick Chat (2 Glances)** — Clinical, basic, emotion & `My phrases` cards with optional caregiver call prompt | **4. Instant Yes / No Intercept** — [`YesNoQuestion`](app/src/main/java/com/demo/opencv/yesno/YesNoQuestion.kt) skips typing on binary questions (English, Hinglish & live calls) |
-| ![Vakyam 2.0 Type + Hinglish LLM](docs/assets/screenshots/v2/type-hinglish-v2.png) | ![Vakyam 2.0 Finish & SOS overlay](docs/assets/screenshots/v2/finish-sos-v2.png) |
-| **5. Ambiguous Keyboard + Offline LLM** — `terrace` + `"aapko kaha jana hai"` → *"Mujhe terrace par jana hai."* | **6. Finish & Eye-Triggered SOS** — Speak offline in-room (`Speak`), return (`Back`), or place urgent `SOS` call |
-| ![Vakyam 2.0 Bolna 2-way live call](docs/assets/screenshots/v2/live-call-v2.png) | ![Vakyam 2.0 Home ETA banner after call](docs/assets/screenshots/v2/home-eta-v2.png) |
-| **7. Bolna 2-Way Live Call** — [`CallScreen`](app/src/main/java/com/demo/opencv/calls/CallScreen.kt) & [`CaptionController`](app/src/main/java/com/demo/opencv/calls/CaptionController.kt) relay real-time Hindi/English turns | **8. Post-Call ETA Banner** — `report_eta_to_vakyam` pins caregiver ETA (*"Aap 5 minute mein aa rahe hain."*) onto Home |
+<table width="100%">
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/v2/home-v2.png" alt="Vakyam 2.0 Home Hub: Call, Quick chat, Talk" width="100%"/><br/>
+      <b>1. Three-way Home Hub</b> — <code>Call</code> (Up), <code>Quick chat</code> (Left), <code>Talk</code> (Right) + <code>Calibrate</code> / <code>Settings</code>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/v2/calibrate-v2.png" alt="Vakyam 2.0 Calibrate: 6 eye templates" width="100%"/><br/>
+      <b>2. Hands-free Calibration</b> — Six eye crops captured via <a href="app/src/main/java/com/demo/opencv/vision/CalibrationStabilityGate.kt"><code>CalibrationStabilityGate</code></a> &amp; <a href="app/src/main/java/com/demo/opencv/vision/CalibrationTemplateCheck.kt"><code>CalibrationTemplateCheck</code></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/v2/quick-chat-v2.png" alt="Vakyam 2.0 Quick Chat clinical phrases" width="100%"/><br/>
+      <b>3. Quick Chat (2 Glances)</b> — Clinical, basic, emotion &amp; <code>My phrases</code> cards with optional caregiver call prompt
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/v2/yes-no-call-v2.png" alt="Vakyam 2.0 Yes/No caregiver call intercept" width="100%"/><br/>
+      <b>4. Instant Yes / No Intercept</b> — <a href="app/src/main/java/com/demo/opencv/yesno/YesNoQuestion.kt"><code>YesNoQuestion</code></a> skips typing on binary questions (English, Hinglish &amp; live calls)
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/v2/type-hinglish-v2.png" alt="Vakyam 2.0 Type + Hinglish LLM" width="100%"/><br/>
+      <b>5. Ambiguous Keyboard + Offline LLM</b> — <code>terrace</code> + <i>&ldquo;aapko kaha jana hai&rdquo;</i> → <i>&ldquo;Mujhe terrace par jana hai.&rdquo;</i>
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/v2/finish-sos-v2.png" alt="Vakyam 2.0 Finish & SOS overlay" width="100%"/><br/>
+      <b>6. Finish &amp; Eye-Triggered SOS</b> — Speak offline in-room (<code>Speak</code>), return (<code>Back</code>), or place urgent <code>SOS</code> call
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/v2/live-call-v2.png" alt="Vakyam 2.0 Bolna 2-way live call" width="100%"/><br/>
+      <b>7. Bolna 2-Way Live Call</b> — <a href="app/src/main/java/com/demo/opencv/calls/CallScreen.kt"><code>CallScreen</code></a> &amp; <a href="app/src/main/java/com/demo/opencv/calls/CaptionController.kt"><code>CaptionController</code></a> relay real-time Hindi/English turns
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/v2/home-eta-v2.png" alt="Vakyam 2.0 Home ETA banner after call" width="100%"/><br/>
+      <b>8. Post-Call ETA Banner</b> — <code>report_eta_to_vakyam</code> pins caregiver ETA (<i>&ldquo;Aap 5 minute mein aa rahe hain.&rdquo;</i>) onto Home
+    </td>
+  </tr>
+</table>
 
-![Vakyam 2.0 dark-room ring light in action](docs/assets/screenshots/v2/ring-light-darkroom-v2.png)
-*9. Dark-Room Ring Light (`LowLightPolicy`, `<3 lux`) — lights the patient's face evenly in a pitch-dark room while subtracting its own lux contribution.*
+<p align="center">
+  <img src="docs/assets/screenshots/v2/ring-light-darkroom-v2.png" alt="Vakyam 2.0 dark-room ring light in action" width="84%"/><br/>
+  <i>9. Dark-Room Ring Light (<code>LowLightPolicy</code>, &lt;3 lux) — lights the user&apos;s face evenly in a pitch-dark room while subtracting its own lux contribution.</i>
+</p>
 
 ### Additional core screens (`v1.0` reference captures)
 
-| | |
-|---|---|
-| ![Blink-only QWERTY Spell screen](docs/assets/screenshots/spell.png) | ![Sensor Health & telemetry panel](docs/assets/screenshots/sensor-health.png) |
-| **Spell (Blink-Only QWERTY)** — Row-then-key scanning ([`ScanningEngine`](app/src/main/java/com/demo/opencv/features/blinkkeyboard/ScanningEngine.kt), 350–1200 ms deliberate blink) | **Sensor Health** — Live thermal tier, battery °C, lux, CCT warm tint, and blink-rate safeguards |
+<table width="100%">
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/spell.png" alt="Blink-only QWERTY Spell screen" width="100%"/><br/>
+      <b>Spell (Blink-Only QWERTY)</b> — Row-then-key scanning (<a href="app/src/main/java/com/demo/opencv/features/blinkkeyboard/ScanningEngine.kt"><code>ScanningEngine</code></a>, 350–1200 ms deliberate blink)
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/sensor-health.png" alt="Sensor Health & telemetry panel" width="100%"/><br/>
+      <b>Sensor Health</b> — Live thermal tier, battery °C, lux, CCT warm tint, and blink-rate safeguards
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -223,7 +340,7 @@ flowchart TB
 ## Repository structure
 
 ```text
-vakyam_bolna.ai/
+vakyam/
 ├── .github/workflows/ci-release-deploy.yml   # CI unit tests, APK GitHub Release, ghcr.io package & deploy
 ├── app/                                      # Android application (applicationId: com.vakyam.bolna, v2.0)
 │   ├── build.gradle                          #   minSdk 26 · targetSdk 34 · Java 17 + Kotlin 2.4
@@ -272,8 +389,9 @@ vakyam_bolna.ai/
     │   └── sensors.md                        # Thermal, charging-heat, low-light ring & CCT eye-comfort architecture
     └── assets/
         ├── events/                           # YC × Bolna Bengaluru, iQOO Grand Finale Bengaluru & Noble ICU photos
+        ├── screenshots/                      # Vakyam 2.0 (v2/) & Vakyam 1.0 reference captures
         ├── team/                             # Official Co-Innovator portraits
-        └── screenshots/                      # Vakyam 2.0 (v2/) & Vakyam 1.0 reference captures
+        └── thumbnails/                       # Minimalist Version 1 & Version 2 README video cards (light & dark)
 ```
 
 ---
@@ -354,7 +472,7 @@ Before calibration, [`NormalizedIrisEstimator`](app/src/main/java/com/demo/openc
 Architecture specification: [`docs/architecture/sensors.md`](docs/architecture/sensors.md).
 
 | Safeguard | Reads | Action | Source |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | **Thermal governor** | `PowerManager` thermal status & headroom | `FULL` 30 fps → `BALANCED` 24 fps → `POWER_SAVER` 20 fps; defers LLM when hot | [`ThermalPolicy.kt`](app/src/main/java/com/demo/opencv/sensors/ThermalPolicy.kt) |
 | **Charging-heat alarm** | Battery thermistor | Warm alert at `42 °C`; alarm-stream chime + spoken unplug prompt at `45 °C` while charging | [`BatteryHeatGuard.kt`](app/src/main/java/com/demo/opencv/sensors/BatteryHeatGuard.kt) |
 | **Low-light ring light** | Front lux sensor | Draws bright edge ring below `3 lux` (`3 s` hold); subtracts own ring lux so it never self-cancels | [`LowLightPolicy.kt`](app/src/main/java/com/demo/opencv/sensors/LowLightPolicy.kt) |
@@ -368,10 +486,10 @@ Architecture specification: [`docs/architecture/sensors.md`](docs/architecture/s
 In-room speech stays completely offline. When a caregiver is out of earshot, Vakyam uses [Bolna v2](https://www.bolna.ai/) + **Sarvam AI** (`saaras:v4` STT + `bulbul:v3` TTS) for live two-way PSTN calling ([`docs/architecture/telephony.md`](docs/architecture/telephony.md)):
 
 | Capability | How it works | Implementation |
-|---|---|---|
+| :--- | :--- | :--- |
 | **Phone calls by eye** | Home **Call** / Finish **Call** (`POST /v2/call`), polled every `2 s` (`Queued → Ringing → On call → Done`) | [`BolnaManager.kt`](app/src/main/java/com/demo/opencv/AI/BolnaManager.kt), [`PatientCalls.kt`](app/src/main/java/com/demo/opencv/calls/PatientCalls.kt) |
 | **Live-call relay & captions** | `tools/bolna_live_relay.py` (Cloud Run container via `Dockerfile` or `adb reverse` + tunnel) bridges `send_context_to_vakyam` & `wait_for_vakyam_reply`, filtering Bolna echo/fillers and rendering large gaze-paced captions | [`tools/bolna_live_relay.py`](tools/bolna_live_relay.py), [`BolnaLiveBridge.kt`](app/src/main/java/com/demo/opencv/AI/BolnaLiveBridge.kt), [`CaptionController.kt`](app/src/main/java/com/demo/opencv/calls/CaptionController.kt) |
-| **Dynamic Yes/No & Talk switching** | Mid-call caregiver questions automatically open **YES / NO** (`yes_no`) or **Talk** (`open`) and speak the patient's reply back on the live PSTN call | [`PatientCalls.kt`](app/src/main/java/com/demo/opencv/calls/PatientCalls.kt), [`YesNoController.kt`](app/src/main/java/com/demo/opencv/yesno/YesNoController.kt) |
+| **Dynamic Yes/No & Talk switching** | Mid-call caregiver questions automatically open **YES / NO** (`yes_no`) or **Talk** (`open`) and speak the user's reply back on the live PSTN call | [`PatientCalls.kt`](app/src/main/java/com/demo/opencv/calls/PatientCalls.kt), [`YesNoController.kt`](app/src/main/java/com/demo/opencv/yesno/YesNoController.kt) |
 | **Inbound Envoy & ETA** | Polls inbound agent executions (`15 s`) behind CG-NAT; `report_eta_to_vakyam` pins arrival ETA onto Home | [`BolnaManager.kt`](app/src/main/java/com/demo/opencv/AI/BolnaManager.kt), [`HelpStatus.kt`](app/src/main/java/com/demo/opencv/AI/HelpStatus.kt) |
 | **SOS & human handoff** | Urgent distress phrases / Finish `SOS` trigger `transfer_call` to the emergency contact + optional alert webhook | [`SosRequester.kt`](app/src/main/java/com/demo/opencv/AI/SosRequester.kt), [`DistressPhrases.kt`](app/src/main/java/com/demo/opencv/calls/DistressPhrases.kt) |
 | **11 Indian languages & 16 voices** | Hindi/Hinglish, English (India), Marathi, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi, Odia across 16 `bulbul:v3` voices (plus facial mood tone via ML Kit) | [`BolnaCatalog.kt`](app/src/main/java/com/demo/opencv/AI/BolnaCatalog.kt), [`FacialTone.kt`](app/src/main/java/com/demo/opencv/AI/FacialTone.kt) |
@@ -396,9 +514,9 @@ docker build -t vakyam-bolna-relay .
 ## Deployments, releases & packages
 
 | Surface | Target | What ships |
-|---|---|---|
+| :--- | :--- | :--- |
 | **Web Portal (Production Deployment)** | [**https://vakyam.duckdns.org**](https://vakyam.duckdns.org) | Live Vakyam showcase, multilingual clinical brief (English/Marathi) & `llms.txt`, linked under GitHub **Deployments** (`production`) |
-| **Android APK (Releases)** | [**GitHub Releases (`v2.0`)**](https://github.com/harshadd-ops/vakyam_bolna.ai/releases) | Pre-built Android APK artifacts (`com.vakyam.bolna`, `minSdk 26`) with zero embedded API keys |
+| **Android APK (Releases)** | [**GitHub Releases (`v2.0`)**](https://github.com/harshadd-ops/vakyam/releases) | Pre-built Android APK artifacts (`com.vakyam.bolna`, `minSdk 26`) with zero embedded API keys |
 | **Live Relay Container (Packages / CI)** | [`.github/workflows/ci-release-deploy.yml`](.github/workflows/ci-release-deploy.yml) | Automated Gradle unit test gate (`404` tests), APK release builder & `ghcr.io` container pipeline for [`Dockerfile`](Dockerfile) |
 
 ---
@@ -407,21 +525,45 @@ docker build -t vakyam-bolna-relay .
 
 All ten `v1.0` reference captures remain available under [`docs/assets/screenshots/`](docs/assets/screenshots/) alongside Vakyam 2.0 captures in [`docs/assets/screenshots/v2/`](docs/assets/screenshots/v2/):
 
-| | |
-|---|---|
-| ![calibrate](docs/assets/screenshots/calibrate.png) | ![letters](docs/assets/screenshots/type-letters.png) |
-| **Calibrate (v1.0)** — six eye templates | **Type, letter layer (v1.0)** — 4 letter groups |
-| ![words](docs/assets/screenshots/type-words.png) | ![sentence](docs/assets/screenshots/type-sentence.png) |
-| **Type, word layer (v1.0)** — candidates for group sequence | **Keyword + question → sentence (v1.0)** — 1.36 s CPU |
-| ![finish](docs/assets/screenshots/type-finish.png) | ![quick chat](docs/assets/screenshots/quick-chat.png) |
-| **Finish (v1.0)** — speak or go back | **Quick chat (v1.0)** — categories |
+<table width="100%">
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/calibrate.png" alt="Calibrate (v1.0)" width="100%"/><br/>
+      <b>Calibrate (v1.0)</b> — six eye templates
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/type-letters.png" alt="Type, letter layer (v1.0)" width="100%"/><br/>
+      <b>Type, letter layer (v1.0)</b> — 4 letter groups
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/type-words.png" alt="Type, word layer (v1.0)" width="100%"/><br/>
+      <b>Type, word layer (v1.0)</b> — candidates for group sequence
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/type-sentence.png" alt="Keyword + question to sentence (v1.0)" width="100%"/><br/>
+      <b>Keyword + question → sentence (v1.0)</b> — 1.36 s CPU
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/type-finish.png" alt="Finish (v1.0)" width="100%"/><br/>
+      <b>Finish (v1.0)</b> — speak or go back
+    </td>
+    <td align="center" width="50%" valign="top">
+      <img src="docs/assets/screenshots/quick-chat.png" alt="Quick chat (v1.0)" width="100%"/><br/>
+      <b>Quick chat (v1.0)</b> — categories
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Technology stack
 
 | Layer | Technology |
-|---|---|
+| :--- | :--- |
 | **Platform** | Android `minSdk 26` · `targetSdk 34` (`com.vakyam.bolna` v2.0) · Java 17 + Kotlin 2.4 · AGP 8.13 |
 | **Architecture** | Model-View-Presenter · Navigation component · ViewBinding · LiveData · Coroutines `1.10.2` |
 | **Vision & Gaze** | CameraX `1.1` · Google ML Kit Face Detection `16.1.5` · OpenCV `4.7.0` (vendored) |
@@ -435,11 +577,11 @@ All ten `v1.0` reference captures remain available under [`docs/assets/screensho
 
 ## Installation
 
-Install the pre-built APK directly from **[GitHub Releases](https://github.com/harshadd-ops/vakyam_bolna.ai/releases)**, or build from source with **JDK 17** and an **Android 8.0+** phone:
+Install the pre-built APK directly from **[GitHub Releases](https://github.com/harshadd-ops/vakyam/releases)**, or build from source with **JDK 17** and an **Android 8.0+** phone:
 
 ```bash
-git clone https://github.com/harshadd-ops/vakyam_bolna.ai.git
-cd vakyam_bolna.ai
+git clone https://github.com/harshadd-ops/vakyam.git
+cd vakyam
 ```
 
 ### 1. Build and install
@@ -482,7 +624,7 @@ adb push base-encoder.int8.onnx base-decoder.int8.onnx base-tokens.txt \
 ## Running
 
 | Command | Purpose |
-|---|---|
+| :--- | :--- |
 | `.\gradlew.bat :app:assembleDebug` | Build debug APK (`app/build/outputs/apk/debug/`) |
 | `.\gradlew.bat :app:assembleRelease` | Build release APK (`app/build/outputs/apk/release/`) |
 | `.\gradlew.bat :app:installDebug` | Build and install on connected phone |
@@ -494,7 +636,7 @@ adb push base-encoder.int8.onnx base-decoder.int8.onnx base-tokens.txt \
 ## Feature matrix
 
 | Capability | Letter-by-letter gaze | Ambiguous keyboard | **Ambiguous + LLM** | Blink keyboard (`Spell`) | **Bolna 2-Way Call** |
-|---|---|---|---|---|---|
+| :--- | :---: | :---: | :---: | :---: | :---: |
 | **Input** | 6 eye gestures | 6 eye gestures | 6 eye gestures | Blink only | Yes/No or Talk gaze |
 | **Gestures per letter** | 2 | 1 | 1 (fewer words) | Row/col scan | Real-time reply |
 | **Full-sentence expansion** | — | — | **Yes (Gemma 4 + fallback)** | — | **Yes (11 languages)** |

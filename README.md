@@ -17,6 +17,7 @@ An indigenous Android Augmentative and Alternative Communication (AAC) system fo
 <br/>
 
 [![Website](https://img.shields.io/badge/Website-vakyam.duckdns.org-0f172a?style=for-the-badge)](https://vakyam.duckdns.org)
+[![Pitch Deck](https://img.shields.io/badge/Pitch_Deck-Canva-1d4ed8?style=for-the-badge)](https://canva.link/vlz7nlttdbuhxkp)
 [![Releases](https://img.shields.io/badge/Download_APK-GitHub_Releases-1e3a8a?style=for-the-badge)](https://github.com/harshadd-ops/vakyam/releases)
 [![Unit Tests](https://img.shields.io/badge/Unit_Tests-404%2F404_Passing-15803d?style=for-the-badge)](#testing)
 [![Call Languages](https://img.shields.io/badge/Call_Languages-11_Indian_Languages-0f766e?style=for-the-badge)](#building-with-bolna)
@@ -36,6 +37,7 @@ An indigenous Android Augmentative and Alternative Communication (AAC) system fo
 <br/>
 
 **[Official Website](https://vakyam.duckdns.org)** ·
+**[Pitch Deck](https://canva.link/vlz7nlttdbuhxkp)** ·
 **[Download APK Releases](https://github.com/harshadd-ops/vakyam/releases)** ·
 **[Vakyam Version 2 Demo (3:35)](https://youtu.be/MEsHwvEqzs4)** ·
 **[Vakyam Version 1 Demo (4:51)](https://youtu.be/XGh9Gx7P4Ms)** ·
@@ -97,7 +99,8 @@ Click either preview below to watch on YouTube (`Version 2` with live 2-way call
 </table>
 
 <p align="center">
-  <b>Clinical ICU Validation Short (0:32):</b> <a href="https://youtube.com/shorts/Bg2RnMts7lc">Watch Noble Hospital Pune Bedside Trial on YouTube Shorts</a>
+  <b>Clinical ICU Validation Short (0:32):</b> <a href="https://youtube.com/shorts/Bg2RnMts7lc">Watch Noble Hospital Pune Bedside Trial on YouTube Shorts</a><br/>
+  <b>Pitch Deck:</b> <a href="https://canva.link/vlz7nlttdbuhxkp">View on Canva</a> · <a href="VAKYAM%20PITCH%20DECK.pdf">Download PDF</a> · <a href="VAKYAM%20PITCH%20DECK.pptx">Download PPTX</a>
 </p>
 
 ---
@@ -382,6 +385,8 @@ vakyam/
 ├── tools/
 │   └── bolna_live_relay.py                   # Zero-dependency live-call HTTP relay (echo filter + yes/no turn sync)
 ├── Dockerfile                                # Cloud Run / ghcr.io container for tools/bolna_live_relay.py
+├── VAKYAM PITCH DECK.pdf                     # Official Vakyam Pitch Deck (PDF)
+├── VAKYAM PITCH DECK.pptx                    # Official Vakyam Pitch Deck (PowerPoint)
 ├── final_logo/                               # Official Vakyam brand lockups & vector assets
 └── docs/
     ├── architecture/
@@ -516,6 +521,7 @@ docker build -t vakyam-bolna-relay .
 | Surface | Target | What ships |
 | :--- | :--- | :--- |
 | **Web Portal (Production Deployment)** | [**https://vakyam.duckdns.org**](https://vakyam.duckdns.org) | Live Vakyam showcase, multilingual clinical brief (English/Marathi) & `llms.txt`, linked under GitHub **Deployments** (`production`) |
+| **Pitch Deck** | [**Canva**](https://canva.link/vlz7nlttdbuhxkp) · [**PDF**](VAKYAM%20PITCH%20DECK.pdf) · [**PPTX**](VAKYAM%20PITCH%20DECK.pptx) | Official Vakyam 2.0 pitch deck (interactive Canva link + root repository PDF & PowerPoint files) |
 | **Android APK (Releases)** | [**GitHub Releases (`v2.0`)**](https://github.com/harshadd-ops/vakyam/releases) | Pre-built Android APK artifacts (`com.vakyam.bolna`, `minSdk 26`) with zero embedded API keys |
 | **Live Relay Container (Packages / CI)** | [`.github/workflows/ci-release-deploy.yml`](.github/workflows/ci-release-deploy.yml) | Automated Gradle unit test gate (`404` tests), APK release builder & `ghcr.io` container pipeline for [`Dockerfile`](Dockerfile) |
 
